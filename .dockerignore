@@ -1,0 +1,16 @@
+**
+!apps/
+!apps/api/
+!apps/api/**
+!apps/web/
+!apps/web/**
+**/node_modules
+**/dist
+**/.angular
+**/.env
+**/.env.*
+**/coverage
+**/playwright-report
+**/test-results
+apps/api/**/*.spec.ts
+apps/web/e2e/

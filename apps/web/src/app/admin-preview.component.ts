@@ -217,7 +217,7 @@ export class AdminPreviewComponent {
   protected scheduleDraft(): void {
     const id = this.draftId();
     const revision = this.revision();
-    if (!this.canPublish() || !id || revision === null || this.busy() || this.published() || this.scheduled()) return;
+    if (!this.canPublish() || !id || revision === null || this.busy() || this.published()) return;
     if (this.unsaved()) {
       this.saveError.set('Salve as alterações antes de agendar a postagem.');
       return;
