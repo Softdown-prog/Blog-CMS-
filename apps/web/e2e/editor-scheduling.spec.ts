@@ -97,11 +97,22 @@ test('reagenda e cancela, protegendo a revisão e solicitando confirmação', as
   await page.getByTestId('schedule-datetime').fill(first);
   await page.getByTestId('schedule-submit').click();
   await expect(page.getByTestId('scheduled-status')).toBeVisible();
-  const second = first.slice(0, 11) + '17:45';
+  const scheduledStatus = page.getByTestId('scheduled-status');
+  const previousStatus = await scheduledStatus.innerText();
+  const second = first.slice(0, 11) + (first.endsWith('17:45') ? '18:45' : '17:45');
+  const expectedScheduledAt = await page.evaluate(value => new Date(value).toISOString(), second);
   await page.getByTestId('schedule-datetime').fill(second);
-  await page.getByTestId('schedule-submit').click();
-  await expect(page.getByTestId('scheduled-status')).toBeVisible();
+  const [response] = await Promise.all([
+    page.waitForResponse(candidate =>
+      new URL(candidate.url()).pathname === `/api/admin/editorial/drafts/${POST}/schedule` &&
+      candidate.request().method() === 'POST'),
+    page.getByTestId('schedule-submit').click(),
+  ]);
+  expect(response.ok()).toBe(true);
+  await expect(scheduledStatus).not.toHaveText(previousStatus);
+  await expect(scheduledStatus).toContainText('Agendada para');
   expect(requests.map(x => x.revision)).toEqual([0, 1]);
+  expect(requests[1]?.scheduledAt).toBe(expectedScheduledAt);
   page.once('dialog', dialog => { void dialog.dismiss(); });
   await page.getByTestId('schedule-cancel').click();
   await expect(page.getByTestId('scheduled-status')).toBeVisible();
