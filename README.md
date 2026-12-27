@@ -93,3 +93,7 @@ Depois de salvar uma postagem, editores podem escolher **Publicar** agora ou
 **Agendar publicação** para outra data e hora no editor Angular. Os agendamentos
 são persistidos no PostgreSQL e executados pelo NestJS (requer backend ativo).
 Veja [documentação de agendamento automático](docs/AUTOMATIC_PUBLICATION.md).
+
+## Contato para licenciamento
+
+Para consultas sobre licenciamento de materiais de titularidade da Softdown, escreva para **softloady@gmail.com**. As licenças e permissões existentes permanecem inalteradas.
